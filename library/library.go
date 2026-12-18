@@ -27,3 +27,20 @@ func (l *Library) AddBook(b Book) error {
 	l.books[b.ID] = b
 	return nil
 }
+
+func (l *Library) BorrowBook(id string) error {
+	book, exists := l.books[id]
+
+	if !exists {
+		return fmt.Errorf("book %s not found", id)
+	}
+
+	if book.IsBorrowed {
+		return fmt.Errorf("book %s is already borrowed", id)
+	}
+
+	book.IsBorrowed = true
+	l.books[id] = book
+
+	return nil
+}
