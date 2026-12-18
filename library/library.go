@@ -61,3 +61,15 @@ func (l *Library) ReturnBook(id string) error {
 
 	return nil
 }
+
+func (l *Library) ListAvailableBooks() []Book {
+	var availableBooks []Book
+
+	for _, book := range l.books {
+		if !book.IsBorrowed {
+			availableBooks = append(availableBooks, book)
+		}
+	}
+
+	return availableBooks
+}
