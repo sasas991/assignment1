@@ -47,3 +47,9 @@ func (c *Company) AddEmployee(id uint64, e Employee) error {
 	c.employees[id] = e
 	return nil
 }
+
+func (c *Company) ListEmployees() {
+	for _, employee := range c.employees {
+		fmt.Println(employee.GetDetails())
+	}
+}
