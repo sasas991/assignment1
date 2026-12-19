@@ -45,3 +45,7 @@ func (a *BankAccount) Withdraw(amount float64) error {
 
 	return nil
 }
+
+func (a *BankAccount) GetBalance() float64 {
+	return a.Balance
+}
