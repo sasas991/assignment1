@@ -49,3 +49,7 @@ func (a *BankAccount) Withdraw(amount float64) error {
 func (a *BankAccount) GetBalance() float64 {
 	return a.Balance
 }
+
+func (a *BankAccount) GetTransactions() []Transaction {
+	return a.Transactions
+}
