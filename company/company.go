@@ -38,3 +38,12 @@ func NewCompany() *Company {
 		employees: make(map[uint64]Employee),
 	}
 }
+
+func (c *Company) AddEmployee(id uint64, e Employee) error {
+	if _, exists := c.employees[id]; exists {
+		return fmt.Errorf("employee with ID %d already exists", id)
+	}
+
+	c.employees[id] = e
+	return nil
+}
