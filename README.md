@@ -3,6 +3,7 @@
 **Author:** Aldiyar Kairollin  
 **Group:** SE-2539
 
+
 ## Description
 
 This project contains four exercises demonstrating basic Go programming concepts:
