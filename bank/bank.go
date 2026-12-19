@@ -27,3 +27,21 @@ func (a *BankAccount) Deposit(amount float64) error {
 
 	return nil
 }
+
+func (a *BankAccount) Withdraw(amount float64) error {
+	if amount <= 0 {
+		return fmt.Errorf("amount must be greater than 0")
+	}
+
+	if amount > a.Balance {
+		return fmt.Errorf("insufficient funds")
+	}
+
+	a.Balance -= amount
+	a.Transactions = append(a.Transactions, Transaction{
+		Type:   "Withdraw",
+		Amount: amount,
+	})
+
+	return nil
+}
