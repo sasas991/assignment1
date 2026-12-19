@@ -28,3 +28,13 @@ func (e PartTimeEmployee) GetDetails() string {
 	return fmt.Sprintf("ID: %d, Name: %s, Hourly Rate: %.2f, Hours Worked: %.2f",
 		e.ID, e.Name, e.HourlyRate, e.HoursWorked)
 }
+
+type Company struct {
+	employees map[uint64]Employee
+}
+
+func NewCompany() *Company {
+	return &Company{
+		employees: make(map[uint64]Employee),
+	}
+}
