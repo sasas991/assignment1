@@ -53,3 +53,30 @@ func (c *Company) ListEmployees() {
 		fmt.Println(employee.GetDetails())
 	}
 }
+
+func Run() {
+	company := NewCompany()
+
+	fullTime := FullTimeEmployee{
+		ID:            1,
+		Name:          "Alex",
+		MonthlySalary: 500000,
+	}
+
+	partTime := PartTimeEmployee{
+		ID:          2,
+		Name:        "John",
+		HourlyRate:  2500,
+		HoursWorked: 80,
+	}
+
+	if err := company.AddEmployee(fullTime.ID, fullTime); err != nil {
+		fmt.Println("Error:", err)
+	}
+
+	if err := company.AddEmployee(partTime.ID, partTime); err != nil {
+		fmt.Println("Error:", err)
+	}
+
+	company.ListEmployees()
+}
