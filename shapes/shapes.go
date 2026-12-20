@@ -27,6 +27,10 @@ type Circle struct {
 	Radius float64
 }
 
+type Hexagon struct {
+	Side float64
+}
+
 func (c Circle) Area() float64 {
 	return 3.14159 * c.Radius * c.Radius
 }
@@ -62,12 +66,21 @@ func (t Triangle) Perimeter() float64 {
 	return t.SideA + t.SideB + t.SideC
 }
 
+func (h Hexagon) Area() float64 {
+	return (3 * math.Sqrt(3) / 2) * h.Side * h.Side
+}
+
+func (h Hexagon) Perimeter() float64 {
+	return 6 * h.Side
+}
+
 func Run() {
 	figures := []Shape{
 		Rectangle{Width: 4, Height: 3},
 		Circle{Radius: 1},
 		Square{Side: 2},
 		Triangle{SideA: 3, SideB: 4, SideC: 5},
+		Hexagon{Side: 2},
 	}
 
 	for _, figure := range figures {
