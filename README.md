@@ -9,7 +9,7 @@
 This project contains four exercises demonstrating basic Go programming concepts:
 
 1. **Library Management** – manages books, including adding, borrowing, returning, and listing available books.
-2. **Shapes** – demonstrates interfaces and polymorphism using Rectangle, Circle, Square, and Triangle.
+2. **Shapes** – demonstrates interfaces and polymorphism using Rectangle, Circle, Square, Triangle, and Hexagon.
 3. **Company Management** – demonstrates interfaces and struct composition through full-time and part-time employees.
 4. **Bank Account** – implements deposits, withdrawals, balance checking, and transaction history.
 
